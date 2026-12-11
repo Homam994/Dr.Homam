@@ -63,7 +63,7 @@
 }
 </script>
 <!-- FAQ SCHEMA (للتراجع: احذف هذا السكربت) -->
-<script type="application/ld+json">
+<script type="application/ld+json" id="faq-ld">
 {
  "@context": "https://schema.org",
  "@type": "FAQPage",
@@ -601,7 +601,12 @@ footer{background:var(--black);padding:60px 5% 30px;border-top:1px solid var(--b
 .srv-card:hover .srv-num{color:rgba(201,168,76,.1)}
 
 /* 7) تأثير زجاجي: لوحة نص الخدمة فوق الصورة + العناصر فوق الصور */
-.srv-bg-grad+.srv-content{margin:12px;border-radius:var(--r-md);background:var(--glass);border:1px solid var(--glass-line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+/* ضبط شفافية مربع نص الخدمات: كلما قلّ الرقم الأخير في --srv-glass زادت الشفافية، وكلما قلّ --srv-blur ظهرت الصورة أوضح */
+:root{--srv-glass:rgba(12,12,12,.2);--srv-blur:6px}
+.srv-bg-grad{background:linear-gradient(to right,rgba(10,10,10,0) 0%,rgba(10,10,10,.18) 50%,rgba(10,10,10,.42) 100%)}
+.srv-bg-grad+.srv-content{margin:12px;border-radius:var(--r-md);background:var(--srv-glass);border:1px solid var(--glass-line);-webkit-backdrop-filter:blur(var(--srv-blur));backdrop-filter:blur(var(--srv-blur))}
+.srv-bg-grad+.srv-content .srv-name,.srv-bg-grad+.srv-content .srv-desc{text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.srv-bg-grad+.srv-content .srv-desc{color:rgba(250,250,248,.85)}
 .modal{background:rgba(17,17,17,.92);border-color:var(--glass-line);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
 .modal-head{background:rgba(255,255,255,.03)}
 @media(max-width:960px){
@@ -642,6 +647,14 @@ footer{background:var(--black);padding:60px 5% 30px;border-top:1px solid var(--b
 .faq-item[open] summary::after{transform:rotate(45deg)}
 .faq-a{padding:0 22px 22px;font-size:14px;line-height:2.05;color:var(--text-muted);font-weight:300;animation:faqIn .35s var(--ease)}
 @keyframes faqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* 11) أيقونات المؤهلات المخصصة */
+.cred-ico{display:flex;align-items:center;justify-content:center;width:24px;height:24px;flex-shrink:0;margin-top:2px}
+.cred-ico .cred-icon{margin-top:0}
+.cred-img{width:22px;height:22px;object-fit:contain;filter:brightness(0) saturate(100%) invert(73%) sepia(42%) saturate(500%) hue-rotate(5deg) brightness(95%)}
+
+/* 12) تناوب الخلفيات: تقييمات (أسود) ← أسئلة (رمادي) ← الموقع (أسود) ← تواصل (رمادي) ← فوتر (أسود) */
+.map-section{background:var(--black);padding:90px 5%}
 
 /* احترام من يفضّل تقليل الحركة */
 @media(prefers-reduced-motion:reduce){
@@ -742,10 +755,10 @@ footer{background:var(--black);padding:60px 5% 30px;border-top:1px solid var(--b
         <p class="about-text" id="about-p1"></p>
         <p class="about-text" id="about-p2"></p>
         <div class="about-creds">
-          <div class="cred-item"><i class="fa fa-graduation-cap cred-icon"></i><span class="cred-text" id="cred1">بورد تخصصي في تقويم الأسنان</span></div>
-          <div class="cred-item"><i class="fa fa-award cred-icon"></i><span class="cred-text" id="cred2">عضو الجمعية السعودية لتقويم الأسنان</span></div>
-          <div class="cred-item"><i class="fa fa-microscope cred-icon"></i><span class="cred-text" id="cred3">تقنيات تقويم حديثة وشفافة</span></div>
-          <div class="cred-item"><i class="fa fa-star cred-icon"></i><span class="cred-text" id="cred4">خبرة أكثر من 8 سنوات</span></div>
+          <div class="cred-item"><span class="cred-ico" id="cred1-ico" data-def="graduation-cap"><i class="fa fa-graduation-cap cred-icon"></i></span><span class="cred-text" id="cred1">بورد تخصصي في تقويم الأسنان</span></div>
+          <div class="cred-item"><span class="cred-ico" id="cred2-ico" data-def="award"><i class="fa fa-award cred-icon"></i></span><span class="cred-text" id="cred2">عضو الجمعية السعودية لتقويم الأسنان</span></div>
+          <div class="cred-item"><span class="cred-ico" id="cred3-ico" data-def="microscope"><i class="fa fa-microscope cred-icon"></i></span><span class="cred-text" id="cred3">تقنيات تقويم حديثة وشفافة</span></div>
+          <div class="cred-item"><span class="cred-ico" id="cred4-ico" data-def="star"><i class="fa fa-star cred-icon"></i></span><span class="cred-text" id="cred4">خبرة أكثر من 8 سنوات</span></div>
         </div>
       </div>
     </div>
@@ -1126,6 +1139,13 @@ function applyAll(){
   set('about-lead',a.lead); set('about-tag',a.tag);
   set('about-p1',i.about1); set('about-p2',i.about2);
   set('cred1',a.cred1); set('cred2',a.cred2); set('cred3',a.cred3); set('cred4',a.cred4);
+  // أيقونات المؤهلات: صورة مخصصة إن وُجدت، وإلا الأيقونة الافتراضية
+  [1,2,3,4].forEach(n=>{
+    const w=document.getElementById('cred'+n+'-ico');if(!w)return;
+    const u=a['cred'+n+'Img'];
+    if(u){w.innerHTML=`<img class="cred-img" src="${ea(cdnOpt(u))}" alt="" width="22" height="22" loading="lazy">`;w.dataset.custom='1';}
+    else if(w.dataset.custom){w.innerHTML=`<i class="fa fa-${w.dataset.def} cred-icon"></i>`;delete w.dataset.custom;}
+  });
   const aWrap=document.getElementById('about-media-wrap');
   if(a.img&&aWrap){const html=buildMedia(a.img,'width:100%;height:100%;object-fit:cover;object-position:center top',false,'د. محمد همام السمان — عيادات هارموني سمايل');if(html){aWrap.innerHTML=html;const imgs=aWrap.querySelectorAll("img,video");imgs.forEach(el=>el.setAttribute("loading","lazy"));}}
 
@@ -1137,6 +1157,9 @@ function applyAll(){
 
   /* reviews */
   renderReviews();
+
+  /* faq */
+  renderFaq();
 
   /* contact */
   set('contact-desc',i.contactDesc);
@@ -1181,6 +1204,16 @@ function applyAll(){
     const favicon=document.getElementById('favicon');
     if(favicon)favicon.href=cdnOpt(i.logoUrl);
   }
+}
+
+function renderFaq(){
+  const list=document.getElementById('faq-list'),sec=document.getElementById('faq');
+  if(!list||!Array.isArray(D.faq))return; // لا بيانات: يبقى المحتوى الثابت
+  const items=D.faq.filter(f=>f&&f.q&&f.a);
+  if(sec)sec.style.display=items.length?'':'none';
+  list.innerHTML=items.map(f=>`<details class="faq-item reveal"><summary>${ea(f.q)}</summary><div class="faq-a">${ea(f.a).replace(/\n/g,'<br>')}</div></details>`).join('');
+  const ld=document.getElementById('faq-ld');
+  if(ld)ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":items.map(f=>({"@type":"Question","name":f.q,"acceptedAnswer":{"@type":"Answer","text":f.a}}))});
 }
 
 function renderServices(){

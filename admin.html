@@ -163,6 +163,88 @@ input:checked+.tslider:before{transform:translateX(-18px);background:var(--dange
 .saving-box p{font-size:13px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
 
 @media(max-width:900px){.sidebar{transform:translateX(255px)}.main{margin-right:0}.stats-row{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}}
+
+/* ===== MODERN THEME v1 (Admin) — للتراجع عن التنسيقات الجديدة احذف من هذا السطر حتى END MODERN THEME ===== */
+:root{
+  --r-btn:12px;--r-sm:8px;--r-md:14px;--r-lg:18px;
+  --gold-grad:linear-gradient(135deg,#EBD08A 0%,#C9A84C 55%,#B58F37 100%);
+  --shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.05);
+  --shadow-hover:0 16px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.07);
+  --glass:rgba(17,17,17,.78);--glass-line:rgba(255,255,255,.09);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+/* أزرار */
+.btn,.tb-btn,.login-btn{border-radius:var(--r-btn)}
+.btn,.tb-btn,.login-btn{transition:transform .25s var(--ease),filter .25s,box-shadow .25s,background .25s,border-color .25s,color .25s}
+.btn-gold,.login-btn{background:var(--gold-grad);box-shadow:0 6px 20px rgba(201,168,76,.18)}
+.btn-gold:hover,.login-btn:hover{background:var(--gold-grad);filter:brightness(1.08);transform:translateY(-1px)}
+.btn:active,.login-btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.3;cursor:not-allowed;pointer-events:none}
+/* حقول */
+.form-input,.form-select,.form-textarea,.login-input{border-radius:var(--r-btn);transition:border-color .2s,box-shadow .2s}
+.form-input:focus,.form-select:focus,.form-textarea:focus,.login-input:focus{box-shadow:0 0 0 3px rgba(201,168,76,.12)}
+/* بطاقات وصناديق */
+.card,.stat-card,.setup-banner,.login-box{border-radius:var(--r-lg);box-shadow:var(--shadow)}
+.card::before,.login-box::before,.login-box::after{display:none}
+.card{padding:30px}
+.list-row,.upload-box{border-radius:var(--r-md)}
+.list-row{box-shadow:var(--shadow);border-color:transparent;padding:16px 18px;transition:transform .3s var(--ease),box-shadow .3s}
+.stat-icon,.row-avatar{border-radius:var(--r-md)}
+.media-tab,.day-lbl,.btn-shift2{border-radius:var(--r-sm)}
+.db-status{border-radius:999px}
+.toggle .tslider{border-radius:999px}.toggle .tslider:before{border-radius:50%}
+.hour-row{padding:16px 0}
+@media(hover:hover){.list-row:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}}
+/* زجاجي: الشريط الجانبي والعلوي والنوافذ والإشعارات */
+.sidebar{background:var(--glass);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.topbar{background:var(--glass);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.overlay-box{border-radius:var(--r-lg);background:rgba(17,17,17,.94);border-color:var(--glass-line);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.overlay-body{padding:28px 26px}
+.toast,.saving-box{border-radius:var(--r-md);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.nav-item{border-radius:var(--r-btn);margin-bottom:3px;transition:all .25s var(--ease)}
+.nav-item.active{border-right-color:transparent;box-shadow:inset 0 0 0 1px var(--border)}
+/* أيقونات المؤهلات */
+.cred-rows{display:grid;gap:14px}
+.cred-row{display:flex;gap:14px;align-items:flex-start;padding:14px;background:var(--black3);border:1px solid var(--border2);border-radius:var(--r-md)}
+.cred-prev{width:52px;height:52px;flex-shrink:0;border-radius:var(--r-md);background:var(--gold3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:20px;overflow:hidden}
+.cred-prev img{width:30px;height:30px;object-fit:contain;filter:brightness(0) saturate(100%) invert(73%) sepia(42%) saturate(500%) hue-rotate(5deg) brightness(95%)}
+.cred-fields{flex:1;display:grid;gap:8px;min-width:0}
+.cred-btns{display:flex;gap:8px;flex-wrap:wrap}
+.cred-btns .btn{padding:7px 12px;font-size:10px}
+.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.8}
+/* قائمة الجوال */
+.menu-btn{display:none;width:40px;height:40px;border-radius:var(--r-btn);background:var(--black3);border:1px solid var(--border2);color:var(--white);font-size:16px;cursor:pointer;align-items:center;justify-content:center;flex-shrink:0}
+.topbar-left{display:flex;align-items:center;gap:12px;min-width:0}
+.sb-backdrop{display:none}
+@media(max-width:900px){
+  .menu-btn{display:flex}
+  .sidebar{transition:transform .35s var(--ease);width:270px;max-width:85vw}
+  .sidebar.open{transform:none}
+  .sb-backdrop{display:block;position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+  .sb-backdrop.show{opacity:1;visibility:visible}
+}
+@media(max-width:600px){
+  .page{padding:16px}
+  .card{padding:20px 18px}
+  .topbar{padding:12px 16px}
+  .topbar-title h1{font-size:17px}
+  .tb-btn{display:none}
+  .card-header{flex-wrap:wrap;gap:12px}
+  .stats-row{gap:12px}
+  .stat-card{padding:16px 14px;gap:12px}
+  .stat-icon{width:38px;height:38px}
+  .list-row{flex-wrap:wrap}
+  .row-actions{width:100%;justify-content:flex-end}
+  .hour-row-top{grid-template-columns:1fr 1fr auto auto}
+  .hour-day{grid-column:1/-1}
+  .hour-row-shift2{grid-template-columns:1fr 1fr}
+  .shift2-label{grid-column:1/-1}
+  .setup-row{grid-template-columns:1fr}
+  .cred-row{flex-direction:column}
+  .overlay-body{padding:22px 18px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* ===== END MODERN THEME ===== */
 </style>
 </head>
 <body>
@@ -181,6 +263,7 @@ input:checked+.tslider:before{transform:translateX(-18px);background:var(--dange
 </div>
 
 <!-- SIDEBAR -->
+<div class="sb-backdrop" id="sb-backdrop" onclick="toggleSidebar(false)"></div>
 <aside class="sidebar">
   <div class="sb-logo">
     <div class="sb-logo-name" id="sb-name">د. الطبيب</div>
@@ -200,6 +283,7 @@ input:checked+.tslider:before{transform:translateX(-18px);background:var(--dange
     <div class="nav-item" onclick="showPage('services',this)"><i class="fa fa-stethoscope"></i>الخدمات</div>
     <div class="nav-item" onclick="showPage('gallery',this)"><i class="fa fa-images"></i>معرض قبل وبعد</div>
     <div class="nav-item" onclick="showPage('reviews',this)"><i class="fa fa-star"></i>التقييمات</div>
+    <div class="nav-item" onclick="showPage('faq',this)"><i class="fa fa-circle-question"></i>الأسئلة الشائعة</div>
     <div class="nav-item" onclick="showPage('hours',this)"><i class="fa fa-clock"></i>مواعيد العمل</div>
     <div class="nav-item" onclick="showPage('social',this)"><i class="fa fa-share-nodes"></i>التواصل الاجتماعي</div>
     <div class="nav-item" onclick="showPage('logo',this)"><i class="fa fa-image"></i>الشعار</div>
@@ -213,7 +297,7 @@ input:checked+.tslider:before{transform:translateX(-18px);background:var(--dange
 
 <main class="main">
   <div class="topbar">
-    <div class="topbar-title"><h1 id="page-title">لوحة المعلومات</h1><p id="page-sub">نظرة عامة</p></div>
+    <div class="topbar-left"><button class="menu-btn" onclick="toggleSidebar()" aria-label="القائمة"><i class="fa fa-bars"></i></button><div class="topbar-title"><h1 id="page-title">لوحة المعلومات</h1><p id="page-sub">نظرة عامة</p></div></div>
     <div class="topbar-actions">
       <div class="db-status err" id="db-status"><div class="db-dot"></div><span id="db-status-text">غير متصل</span></div>
       <a href="index.html" target="_blank" class="tb-btn tb-btn-outline"><i class="fa fa-eye"></i>معاينة</a>
@@ -372,10 +456,60 @@ input:checked+.tslider:before{transform:translateX(-18px);background:var(--dange
         <div class="form-group full"><label class="form-label">جملة Lead (مائلة)</label><input type="text" class="form-input" id="ab-lead"></div>
         <div class="form-group full"><label class="form-label">نبذة — الفقرة الأولى</label><textarea class="form-textarea" id="i-a1" rows="3"></textarea></div>
         <div class="form-group full"><label class="form-label">نبذة — الفقرة الثانية</label><textarea class="form-textarea" id="i-a2" rows="3"></textarea></div>
-        <div class="form-group"><label class="form-label">مؤهل 1</label><input type="text" class="form-input" id="ab-c1"></div>
-        <div class="form-group"><label class="form-label">مؤهل 2</label><input type="text" class="form-input" id="ab-c2"></div>
-        <div class="form-group"><label class="form-label">مؤهل 3</label><input type="text" class="form-input" id="ab-c3"></div>
-        <div class="form-group"><label class="form-label">مؤهل 4</label><input type="text" class="form-input" id="ab-c4"></div>
+        <div class="form-group full">
+          <label class="form-label">المؤهلات وأيقونة كل مؤهل</label>
+          <div class="cred-rows">
+          <div class="cred-row">
+            <div class="cred-prev"><img id="ab-ci1-thumb" src="" alt="" style="display:none"><i class="fa fa-graduation-cap" id="ab-ci1-ph"></i></div>
+            <div class="cred-fields">
+              <input type="text" class="form-input" id="ab-c1" placeholder="نص المؤهل 1">
+              <input type="url" class="form-input" id="ab-ci1" dir="ltr" placeholder="رابط الأيقونة (اختياري)" oninput="previewCredIcon(1)">
+              <div class="cred-btns">
+                <button type="button" class="btn btn-outline" onclick="document.getElementById('ab-ci1-file').click()"><i class="fa fa-upload"></i> رفع أيقونة</button>
+                <button type="button" class="btn btn-outline" onclick="clearCredIcon(1)"><i class="fa fa-rotate-left"></i> الافتراضية</button>
+                <input type="file" id="ab-ci1-file" accept="image/*" style="display:none" onchange="uploadCredIcon(1,this)">
+              </div>
+            </div>
+          </div>
+          <div class="cred-row">
+            <div class="cred-prev"><img id="ab-ci2-thumb" src="" alt="" style="display:none"><i class="fa fa-award" id="ab-ci2-ph"></i></div>
+            <div class="cred-fields">
+              <input type="text" class="form-input" id="ab-c2" placeholder="نص المؤهل 2">
+              <input type="url" class="form-input" id="ab-ci2" dir="ltr" placeholder="رابط الأيقونة (اختياري)" oninput="previewCredIcon(2)">
+              <div class="cred-btns">
+                <button type="button" class="btn btn-outline" onclick="document.getElementById('ab-ci2-file').click()"><i class="fa fa-upload"></i> رفع أيقونة</button>
+                <button type="button" class="btn btn-outline" onclick="clearCredIcon(2)"><i class="fa fa-rotate-left"></i> الافتراضية</button>
+                <input type="file" id="ab-ci2-file" accept="image/*" style="display:none" onchange="uploadCredIcon(2,this)">
+              </div>
+            </div>
+          </div>
+          <div class="cred-row">
+            <div class="cred-prev"><img id="ab-ci3-thumb" src="" alt="" style="display:none"><i class="fa fa-microscope" id="ab-ci3-ph"></i></div>
+            <div class="cred-fields">
+              <input type="text" class="form-input" id="ab-c3" placeholder="نص المؤهل 3">
+              <input type="url" class="form-input" id="ab-ci3" dir="ltr" placeholder="رابط الأيقونة (اختياري)" oninput="previewCredIcon(3)">
+              <div class="cred-btns">
+                <button type="button" class="btn btn-outline" onclick="document.getElementById('ab-ci3-file').click()"><i class="fa fa-upload"></i> رفع أيقونة</button>
+                <button type="button" class="btn btn-outline" onclick="clearCredIcon(3)"><i class="fa fa-rotate-left"></i> الافتراضية</button>
+                <input type="file" id="ab-ci3-file" accept="image/*" style="display:none" onchange="uploadCredIcon(3,this)">
+              </div>
+            </div>
+          </div>
+          <div class="cred-row">
+            <div class="cred-prev"><img id="ab-ci4-thumb" src="" alt="" style="display:none"><i class="fa fa-star" id="ab-ci4-ph"></i></div>
+            <div class="cred-fields">
+              <input type="text" class="form-input" id="ab-c4" placeholder="نص المؤهل 4">
+              <input type="url" class="form-input" id="ab-ci4" dir="ltr" placeholder="رابط الأيقونة (اختياري)" oninput="previewCredIcon(4)">
+              <div class="cred-btns">
+                <button type="button" class="btn btn-outline" onclick="document.getElementById('ab-ci4-file').click()"><i class="fa fa-upload"></i> رفع أيقونة</button>
+                <button type="button" class="btn btn-outline" onclick="clearCredIcon(4)"><i class="fa fa-rotate-left"></i> الافتراضية</button>
+                <input type="file" id="ab-ci4-file" accept="image/*" style="display:none" onchange="uploadCredIcon(4,this)">
+              </div>
+            </div>
+          </div>
+          </div>
+          <p style="font-size:11px;color:var(--muted);margin-top:10px">PNG/SVG شفاف مفضل · تظهر في الموقع بلون ذهبي تلقائياً · اتركه فارغاً لاستخدام الأيقونة الافتراضية</p>
+        </div>
       </div>
     </div>
   </div>
@@ -401,6 +535,14 @@ input:checked+.tslider:before{transform:translateX(-18px);background:var(--dange
     <div class="card">
       <div class="card-header"><div><div class="card-title"><i class="fa fa-star"></i>التقييمات</div></div><button class="btn btn-gold" onclick="openRevModal()"><i class="fa fa-plus"></i>إضافة</button></div>
       <div id="rev-list"></div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="page" id="page-faq">
+    <div class="card">
+      <div class="card-header"><div><div class="card-title"><i class="fa fa-circle-question"></i>الأسئلة الشائعة</div><div class="card-sub">تظهر في الموقع بنفس الترتيب · استخدم الأسهم لإعادة الترتيب</div></div><button class="btn btn-gold" onclick="openFaqModal()"><i class="fa fa-plus"></i>إضافة سؤال</button></div>
+      <div id="faq-list-admin"></div>
     </div>
   </div>
 
@@ -609,6 +751,21 @@ input:checked+.tslider:before{transform:translateX(-18px);background:var(--dange
   </div>
 </div>
 
+<div class="overlay-wrap" id="faq-modal">
+  <div class="overlay-box" style="max-width:520px">
+    <div class="overlay-head"><h3 id="faq-modal-t">إضافة سؤال</h3><button class="overlay-close" onclick="closeFaqModal()" aria-label="إغلاق"><i class="fa fa-times"></i></button></div>
+    <div class="overlay-body">
+      <input type="hidden" id="f-idx">
+      <div style="margin-bottom:16px"><label class="form-label">السؤال</label><input type="text" class="form-input" id="f-q" placeholder="مثال: هل التقويم مؤلم؟"></div>
+      <div style="margin-bottom:20px"><label class="form-label">الإجابة</label><textarea class="form-textarea" id="f-a" rows="6" placeholder="اكتب الإجابة هنا..."></textarea></div>
+      <div style="display:flex;gap:10px">
+        <button class="btn btn-gold" onclick="saveFaq()" style="flex:1;justify-content:center"><i class="fa fa-cloud-arrow-up"></i>حفظ</button>
+        <button class="btn btn-outline" onclick="closeFaqModal()">إلغاء</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"><i class="fa fa-check-circle" style="color:var(--gold)"></i><span id="toast-msg"></span></div>
 <div class="saving-overlay" id="saving-overlay"><div class="saving-box"><div class="saving-spin"></div><p>جاري الحفظ...</p></div></div>
 
@@ -645,7 +802,7 @@ function changePass(){
 /* ── NAV ── */
 const PAGE_META={
   dashboard:{t:'لوحة المعلومات',s:'نظرة عامة'},
-  setup:{t:'إعداد قاعدة البيانات',s:'JSONBin.io'},
+  setup:{t:'إعداد قاعدة البيانات',s:'Supabase'},
   info:{t:'بياناتي الشخصية',s:'المعلومات الأساسية'},
   hero:{t:'قسم Hero',s:'أول ما يراه الزائر'},
   about:{t:'قسم من أنا',s:'صورتك ومؤهلاتك'},
@@ -656,8 +813,10 @@ const PAGE_META={
   social:{t:'التواصل الاجتماعي',s:'روابط المنصات'},
   logo:{t:'الشعار',s:'شعار العيادة'},
   fonts:{t:'الخطوط',s:'تخصيص خطوط الموقع'},
+  faq:{t:'الأسئلة الشائعة',s:'أسئلة المرضى وإجاباتها'},
 };
 function showPage(name,el){
+  toggleSidebar(false);
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
   document.getElementById('page-'+name).classList.add('active');
@@ -665,7 +824,7 @@ function showPage(name,el){
   document.getElementById('page-title').textContent=m.t;
   document.getElementById('page-sub').textContent=m.s;
   if(el)el.classList.add('active');
-  const fns={dashboard:renderDash,setup:loadSetup,info:loadInfo,hero:loadHero,about:loadAbout,services:renderSrvList,gallery:renderGalList,reviews:renderRevList,hours:loadHours,social:loadSocial,fonts:loadFonts,logo:loadLogo};
+  const fns={dashboard:renderDash,setup:loadSetup,info:loadInfo,hero:loadHero,about:loadAbout,services:renderSrvList,gallery:renderGalList,reviews:renderRevList,hours:loadHours,social:loadSocial,fonts:loadFonts,logo:loadLogo,faq:renderFaqList};
   if(fns[name])fns[name]();
 }
 
@@ -805,12 +964,13 @@ async function saveHero(){
 /* ── ABOUT ── */
 function loadAbout(){
   const a=DATA?.about||{},i=DATA?.clinicInfo||{};setV('ab-t1',a.title1);setV('ab-t2',a.title2);setV('ab-tag',a.tag);setV('ab-lead',a.lead);setV('i-a1',i.about1);setV('i-a2',i.about2);setV('ab-c1',a.cred1);setV('ab-c2',a.cred2);setV('ab-c3',a.cred3);setV('ab-c4',a.cred4);
+  [1,2,3,4].forEach(n=>{setV('ab-ci'+n,a['cred'+n+'Img']||'');previewCredIcon(n);});
   if(a.img){setV('about-url-inp',a.img);document.getElementById('about-tab-file').style.display='none';document.getElementById('about-tab-url').style.display='';document.querySelectorAll('#page-about .media-tab').forEach((b,i)=>b.classList.toggle('active',i===1));previewUrlMedia('about-url-inp','about-url-prev');}
 }
 async function saveAbout(){
   const g=id=>document.getElementById(id)?.value||'';
   const img=getMediaVal('about')||DATA?.about?.img||'';
-  DATA.about={...DATA.about,img,title1:g('ab-t1'),title2:g('ab-t2'),tag:g('ab-tag'),lead:g('ab-lead'),cred1:g('ab-c1'),cred2:g('ab-c2'),cred3:g('ab-c3'),cred4:g('ab-c4')};
+  DATA.about={...DATA.about,img,title1:g('ab-t1'),title2:g('ab-t2'),tag:g('ab-tag'),lead:g('ab-lead'),cred1:g('ab-c1'),cred2:g('ab-c2'),cred3:g('ab-c3'),cred4:g('ab-c4'),cred1Img:g('ab-ci1').trim(),cred2Img:g('ab-ci2').trim(),cred3Img:g('ab-ci3').trim(),cred4Img:g('ab-ci4').trim()};
   DATA.clinicInfo={...DATA.clinicInfo,about1:g('i-a1'),about2:g('i-a2')};
   await save(DATA);
 }
@@ -1003,6 +1163,76 @@ async function saveRev(){
   DATA.reviews=revs;await save(DATA);closeRevModal();renderRevList();
 }
 async function delRev(i){if(!confirm('حذف؟'))return;DATA.reviews.splice(i,1);await save(DATA);renderRevList();}
+
+/* ── SIDEBAR (جوال) ── */
+function toggleSidebar(force){
+  const sb=document.querySelector('.sidebar'),bd=document.getElementById('sb-backdrop');
+  if(!sb||!bd)return;
+  const open=force===undefined?!sb.classList.contains('open'):force;
+  sb.classList.toggle('open',open);bd.classList.toggle('show',open);
+}
+
+/* ── أيقونات المؤهلات ── */
+function previewCredIcon(n){
+  const url=(document.getElementById('ab-ci'+n)?.value||'').trim();
+  const th=document.getElementById('ab-ci'+n+'-thumb'),ph=document.getElementById('ab-ci'+n+'-ph');
+  if(!th||!ph)return;
+  if(url){th.src=url;th.style.display='block';ph.style.display='none';}
+  else{th.removeAttribute('src');th.style.display='none';ph.style.display='';}
+}
+function clearCredIcon(n){document.getElementById('ab-ci'+n).value='';previewCredIcon(n);}
+async function uploadCredIcon(n,input){
+  const file=input.files[0];if(!file)return;
+  const fd=new FormData();fd.append('file',file);fd.append('upload_preset','ml_default');
+  toast('جاري رفع الأيقونة...');
+  try{
+    const r=await fetch('https://api.cloudinary.com/v1_1/dwzew575i/image/upload',{method:'POST',body:fd});
+    const j=await r.json();
+    if(j.secure_url){document.getElementById('ab-ci'+n).value=j.secure_url;previewCredIcon(n);toast('تم رفع الأيقونة — اضغط حفظ لتثبيتها');}
+    else throw new Error('no url');
+  }catch(e){toast('فشل الرفع — ضع الرابط يدوياً');}
+  input.value='';
+}
+
+/* ── FAQ ── */
+const FAQ_SEED=[{"q": "هل التقويم مؤلم؟", "a": "قد تشعر بانزعاج خفيف أو ضغط في الأسنان خلال الأيام الأولى بعد التركيب وبعد جلسات التفعيل، ويزول عادة خلال أيام قليلة. يمكن تخفيفه بمسكنات بسيطة وفق إرشادات الطبيب، والتقنيات الحديثة جعلت التجربة أكثر راحة."}, {"q": "كم مدة العلاج؟", "a": "تختلف المدة حسب الحالة ونوع التقويم، وغالباً تتراوح بين 12 و24 شهراً، وقد تكون أقصر أو أطول. تُحدَّد المدة بدقة بعد الفحص والتخطيط."}, {"q": "هل الاستشارة مجانية؟", "a": "نعم، الاستشارة الأولى مجانية لتقييم حالتك وشرح الخيارات المتاحة. يمكنك حجز موعدك عبر واتساب أو الاتصال بنا."}, {"q": "ما العمر المناسب لبدء التقويم؟", "a": "لا يوجد عمر محدد. يُنصح بالكشف المبكر للأطفال في سن مبكرة لتوجيه نمو الفكين، ويمكن للبالغين البدء في أي عمر ما دامت اللثة والعظام بصحة جيدة."}, {"q": "هل التقويم الشفاف مناسب لكل الحالات؟", "a": "يناسب كثيراً من الحالات، لكن ليس جميعها. يحدد الطبيب الخيار الأنسب لك بعد الفحص والتخطيط الرقمي."}];
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function ensureFaq(){if(!Array.isArray(DATA.faq))DATA.faq=JSON.parse(JSON.stringify(FAQ_SEED));return DATA.faq;}
+function renderFaqList(){
+  const list=document.getElementById('faq-list-admin');
+  const items=Array.isArray(DATA?.faq)?DATA.faq:FAQ_SEED;
+  if(!items.length){list.innerHTML='<p style="text-align:center;padding:40px;color:var(--muted)">لا توجد أسئلة بعد — سيُخفى القسم من الموقع.</p>';return;}
+  list.innerHTML=items.map((f,i)=>`<div class="list-row"><div class="row-avatar" style="font-size:15px">${i+1}</div><div class="row-info"><h4>${esc(f.q)}</h4><small class="clamp2">${esc(f.a)}</small></div><div class="row-actions"><button class="btn btn-outline" style="padding:7px 12px" onclick="moveFaq(${i},-1)" ${i===0?'disabled':''} aria-label="أعلى"><i class="fa fa-arrow-up"></i></button><button class="btn btn-outline" style="padding:7px 12px" onclick="moveFaq(${i},1)" ${i===items.length-1?'disabled':''} aria-label="أسفل"><i class="fa fa-arrow-down"></i></button><button class="btn btn-outline" style="padding:7px 12px" onclick="openFaqModal(${i})" aria-label="تعديل"><i class="fa fa-pen"></i></button><button class="btn btn-danger" style="padding:7px 12px" onclick="delFaq(${i})" aria-label="حذف"><i class="fa fa-trash"></i></button></div></div>`).join('');
+}
+function openFaqModal(idx){
+  document.getElementById('faq-modal').classList.add('open');
+  if(idx!==undefined){
+    const f=(Array.isArray(DATA.faq)?DATA.faq:FAQ_SEED)[idx];
+    document.getElementById('faq-modal-t').textContent='تعديل السؤال';
+    document.getElementById('f-idx').value=idx;
+    document.getElementById('f-q').value=f.q||'';
+    document.getElementById('f-a').value=f.a||'';
+  }else{
+    document.getElementById('faq-modal-t').textContent='إضافة سؤال';
+    ['f-idx','f-q','f-a'].forEach(id=>document.getElementById(id).value='');
+  }
+}
+function closeFaqModal(){document.getElementById('faq-modal').classList.remove('open');}
+async function saveFaq(){
+  const q=document.getElementById('f-q').value.trim(),a=document.getElementById('f-a').value.trim();
+  if(!q||!a){toast('اكتب السؤال والإجابة');return;}
+  const idx=document.getElementById('f-idx').value;
+  const items=[...ensureFaq()];
+  if(idx!=='')items[parseInt(idx)]={q,a};else items.push({q,a});
+  DATA.faq=items;await save(DATA);closeFaqModal();renderFaqList();
+}
+async function delFaq(i){if(!confirm('حذف هذا السؤال؟'))return;ensureFaq().splice(i,1);await save(DATA);renderFaqList();}
+async function moveFaq(i,d){
+  const items=ensureFaq(),j=i+d;
+  if(j<0||j>=items.length)return;
+  [items[i],items[j]]=[items[j],items[i]];
+  await save(DATA);renderFaqList();
+}
 
 /* ── HOURS ── */
 function loadHours(){
