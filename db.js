@@ -19,7 +19,7 @@ const DB = (() => {
     "about1": "أقدّم لك رعاية تقويمية متخصصة تجمع بين الدقة العلمية والحس الجمالي.",
     "about2": "حاصل على الماجستير السريري في تقويم الأسنان مع خبرة تمتد لأكثر من 7 سنوات.",
     "footerDesc": "ابتسامتك هي انعكاس لثقتك , أنا هنا لأجعلها تتألق.",
-    "logoUrl": "https://res.cloudinary.com/dwzew575i/image/upload/v1773612769/oie_iBTOJqT6Lic2_wqfx5q.png",
+    "logoUrl": "https://res.cloudinary.com/dwzew575i/image/upload/v1797007409/icon-512_linkwe.png",
     "mapEmbed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3573.87684397454!2d43.92051649999999!3d26.3951662!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x157f57a2469f82ef%3A0x2803b38178f00625!2zSGFybW9ueSBzbWlsZSBjbGluaWNzINi52YrYp9iv2KfYqiDZh9in2LHZhdmI2YbZiiDYs9mF2KfZitmEINmD2YTZitmG2YrZgw!5e0!3m2!1sar!2ssa!4v1773538782924!5m2!1sar!2ssa"
   },
   "hero": {
@@ -45,7 +45,7 @@ const DB = (() => {
     "cred1": "الماجستير السريري في تقويم الأسنان",
     "cred2": "عضو الجمعية السعودية لتقويم الأسنان",
     "cred3": "تقنيات تقويم حديثة",
-    "cred4": "خبرة أكثر من 6 سنوات",
+    "cred4": "خبرة أكثر من 7 سنوات",
     "title1": "أخصائي تقويم الأسنان والفكين",
     "title2": "مرخّص في المملكة"
   },
@@ -173,12 +173,12 @@ const DB = (() => {
     },
     {
       "day": "الأربعاء",
-      "time": "13:30 - 21:30",
+      "time": "09:00 - 13:00",
       "closed": true
     },
     {
       "day": "الخميس",
-      "time": "12:00 - 20:00",
+      "time": "13:30 - 21:30",
       "closed": false
     },
     {
@@ -188,7 +188,7 @@ const DB = (() => {
     },
     {
       "day": "السبت",
-      "time": "13:30 - 21:30",
+      "time": "09:00 - 13:00",
       "closed": true
     }
   ],
